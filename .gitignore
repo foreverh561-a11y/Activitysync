@@ -4,3 +4,7 @@ bridge/config.json
 local.properties
 *.jks
 .idea/
+
+# Never commit licensed SDK binaries or headers
+android/app/libs/*.aar
+**/.cxx/
