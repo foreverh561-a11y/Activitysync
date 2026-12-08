@@ -23,3 +23,14 @@ Public setup site: enable GitHub Pages from Settings → Pages → Deploy from a
 
 ## Native Android roadmap
 Application ID: 1579798945075302505. Discord Social SDK 1.10+ supports Android RPC to a signed-in Discord app. Obtain the standalone Android C++ SDK from the Discord Developer Portal, review the SDK terms and confirm suitability for a general-purpose activity sharing app. Native integration requires the official SDK libraries/headers and Android integration setup, then background lifecycle and real-device validation. The current APK still uses the private desktop bridge. Do not put the Discord client secret, account token or restricted SDK archives in this public repository.
+
+## Native Android preview (optional private build)
+The native source uses SDK 1.11's official direct RPC API with the signed-in Android Discord app, not OAuth, a bot, a user token or a desktop bridge. The native APK is an experimental build; activity visibility and background operation must be tested on real devices. Confirm that your utility's use is permitted under Discord's SDK terms before distributing or operating it. A public repository's ordinary CI continues building the bridge-only version.
+
+### Build locally
+Place your own licensed AAR at `android/app/libs/discord_partner_sdk.aar` (ignored by Git). Install Android SDK 35, NDK 27.2.12479018, CMake 3.22.1, Java 17 and Gradle 8.9. Run `gradle -p android -PnativeDiscord=true assembleDebug`. The APK is at `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+### Build using only an Android browser (private GitHub build)
+If the SDK terms permit this private build workflow, import this public repository into a NEW PRIVATE GitHub repository. In that private repository, create a release tagged `sdk-local`, attach your downloaded `discord_partner_sdk.aar` as a release asset and publish the release privately. Enable Actions in the private repository if prompted. Run **Native Android APK (private build)** from Actions with the default tag. Download the artifact `activitysync-native-debug` only after the workflow passes. Never attach the SDK to a public release or repository; never make the private build repository public. The native workflow refuses to run in public repositories.
+
+Install the native preview, open the official Discord app and sign in, enable activity sharing in Discord, open ActivitySync, grant Usage Access and notifications, select exclusions and explicitly start sharing. No bridge URL or token is required. Switch to another app and ask a friend to verify the Discord profile. Stop using the persistent notification. Android task killing, app standby and Discord client limitations can interrupt or retain presence; clearing is best effort. Native mode does not send data to the web dashboard and Chrome on Android remains unsupported as an extension platform. Desktop Chrome retains the bridge integration.
