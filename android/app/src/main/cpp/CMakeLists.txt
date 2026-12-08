@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(activitysync_native LANGUAGES CXX)
+find_package(discord_partner_sdk REQUIRED CONFIG)
+add_library(activitysync_native SHARED presence.cpp)
+target_compile_features(activitysync_native PRIVATE cxx_std_17)
+target_link_libraries(activitysync_native PRIVATE discord_partner_sdk::discord_partner_sdk)
