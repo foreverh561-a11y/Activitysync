@@ -1,0 +1,3 @@
+const $=id=>document.getElementById(id);chrome.storage.local.get(['token','excluded','status','enabled']).then(x=>{$('token').value=x.token||'';$('excluded').value=x.excluded||'';$('status').textContent=x.status||(x.enabled?'Enabled':'Disabled');});
+$('start').onclick=async()=>{const token=$('token').value.trim();if(!/^[a-f0-9]{64}$/.test(token)){$('status').textContent='Invalid pairing token';return;}await chrome.storage.local.set({token,excluded:$('excluded').value,enabled:true});$('status').textContent='Sharing enabled; connecting…';};
+$('stop').onclick=async()=>{await chrome.storage.local.set({enabled:false});$('status').textContent='Sharing stopped';};chrome.storage.onChanged.addListener(c=>{if(c.status)$('status').textContent=c.status.newValue;});

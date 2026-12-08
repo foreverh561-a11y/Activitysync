@@ -1,0 +1,6 @@
+bridge/config.json
+.gradle/
+**/build/
+local.properties
+*.jks
+.idea/

@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {State} from './state.mjs';
+test('dynamic apps, heartbeat and source priority',()=>{const s=new State(75);s.update('android','Any game',0);s.update('chrome','example.com',10);s.update('android','Any game',20);assert.equal(s.current(20).app,'example.com');s.update('chrome',null,30);assert.equal(s.current(30).started,0);assert.equal(s.current(95),null);});
+test('reject invalid payload',()=>{const s=new State();assert.throws(()=>s.update('other','App'));assert.throws(()=>s.update('android',''));assert.throws(()=>s.update('android','a'.repeat(101)));});
+test('expired activity resets timer',()=>{const s=new State(75);s.update('android','Roblox',0);s.update('android','Roblox',80);assert.equal(s.current(80).started,80);});

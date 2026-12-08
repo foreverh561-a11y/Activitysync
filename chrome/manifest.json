@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "ActivitySync",
+  "version": "1.0.0",
+  "description": "Opt-in active website sharing via a private Discord desktop bridge.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "idle"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:17389/*"
+  ],
+  "incognito": "not_allowed",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
