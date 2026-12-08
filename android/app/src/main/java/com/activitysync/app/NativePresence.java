@@ -34,7 +34,7 @@ final class NativePresence {
     void start() {
         if(!initialized){report.accept("Discord SDK unavailable");return;}
         if(active!=null)active.stop();
-        active=this;running=true;main.post(loop);
+        active=this;running=true;clear();report.accept("No active app");main.post(loop);
     }
     void set(String app) {
         main.post(()->{
