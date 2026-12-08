@@ -1,7 +1,28 @@
 plugins { id 'com.android.application' }
+def nativeEnabled = providers.gradleProperty('nativeDiscord').orElse('false').get().toBoolean()
+def sdkAar = file('libs/discord_partner_sdk.aar')
+if (nativeEnabled && !sdkAar.isFile()) throw new GradleException('Place your licensed SDK AAR in android/app/libs/discord_partner_sdk.aar')
 android {
  namespace 'com.activitysync.app'
  compileSdk 35
- defaultConfig { applicationId 'com.activitysync.app'; minSdk 26; targetSdk 35; versionCode 1; versionName '1.0.0' }
+ defaultConfig {
+  applicationId 'com.activitysync.app'
+  minSdk 26
+  targetSdk 35
+  versionCode 2
+  versionName nativeEnabled ? '1.1-native-preview' : '1.1-bridge'
+  buildConfigField 'boolean', 'NATIVE_DISCORD', nativeEnabled.toString()
+ }
+ buildFeatures { buildConfig = true; prefab = nativeEnabled }
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+ if (nativeEnabled) {
+  ndkVersion '27.2.12479018'
+  externalNativeBuild { cmake { path file('src/main/cpp/CMakeLists.txt'); version '3.22.1' } }
+ }
+}
+dependencies {
+ if (nativeEnabled) {
+  implementation files(sdkAar)
+  implementation 'androidx.browser:browser:1.8.0'
+ }
 }
